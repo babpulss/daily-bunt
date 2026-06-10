@@ -5,7 +5,7 @@
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  "kv_namespaces": [{ "binding": "KV", "id": "PLACEHOLDER_REPLACE_ON_DEPLOY" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "e05a51e04bee48d9a2d5dc7bad48f108" }],
   "services": [{ "binding": "SELF", "service": "daily-bunt" }],
   "triggers": { "crons": ["0,30 0,1,5,6 * * *"] },
   "observability": { "enabled": true }
