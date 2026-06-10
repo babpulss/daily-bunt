@@ -3,6 +3,7 @@
   "name": "daily-bunt",
   "main": "src/index.ts",
   "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "kv_namespaces": [{ "binding": "KV", "id": "PLACEHOLDER_REPLACE_ON_DEPLOY" }],
   "services": [{ "binding": "SELF", "service": "daily-bunt" }],
