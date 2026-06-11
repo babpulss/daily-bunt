@@ -18,14 +18,14 @@
 <header>
   <button id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
   <h1>상번제</h1>
+  <!-- sticky header 안에 둬야 스크롤 위치와 무관하게 헤더 바로 아래에서 열린다 -->
+  <nav id="menu" hidden>
+    <a href="#home" data-panel="home">홈</a>
+    <a href="#about" data-panel="about">상번제란?</a>
+    <a href="#install" data-panel="install">설치 안내</a>
+    <a href="#options" data-panel="options">옵션</a>
+  </nav>
 </header>
-
-<nav id="menu" hidden>
-  <a href="#home" data-panel="home">홈</a>
-  <a href="#about" data-panel="about">상번제란?</a>
-  <a href="#install" data-panel="install">설치 안내</a>
-  <a href="#options" data-panel="options">옵션</a>
-</nav>
 
 <main>
   <section id="panel-home" class="panel">

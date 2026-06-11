@@ -42,8 +42,14 @@ header h1 {
   padding: 0.25rem 0.5rem;
 }
 nav {
+  /* sticky header 기준 드롭다운 오버레이 — 본문을 밀지 않고 위에 뜬다 */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   border-bottom: 1px solid var(--line);
   background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 nav a {
   display: block;

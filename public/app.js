@@ -11,6 +11,7 @@ function showPanel(name) {
   for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== `panel-${name}`;
   menu.hidden = true;
   menuBtn.setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0); // 긴 패널을 읽다 이동해도 새 패널 처음부터 보이게
 }
 for (const link of menu.querySelectorAll('a')) {
   link.addEventListener('click', () => showPanel(link.dataset.panel));
