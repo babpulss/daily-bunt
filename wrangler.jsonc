@@ -3,6 +3,7 @@
   "name": "daily-bunt",
   "main": "src/index.ts",
   "compatibility_date": "2026-06-01",
+  // nodejs_compat: @block65/webcrypto-web-push가 node:crypto를 import하므로 필수 — 빼면 런타임 에러
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "kv_namespaces": [{ "binding": "KV", "id": "e05a51e04bee48d9a2d5dc7bad48f108" }],

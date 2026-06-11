@@ -51,7 +51,7 @@ ADMIN_TOKEN=<openssl rand -hex 16>
 ```bash
 bunx wrangler login
 
-# 1. KV 네임스페이스 생성 → 출력된 id를 wrangler.jsonc의 PLACEHOLDER_REPLACE_ON_DEPLOY에 반영
+# 1. KV 네임스페이스 생성 → 출력된 id를 wrangler.jsonc의 kv_namespaces[0].id에 반영
 bunx wrangler kv namespace create KV
 
 # 2. 프로덕션 VAPID 키 생성 (로컬/테스트 키와 별개로!)
@@ -88,4 +88,5 @@ bun run deploy
 | KV 읽기 10만/일 | 크론당 list 수십 회 | 여유 |
 | KV 쓰기 1천/일 | 가입 시 + lastSlot 2/일 | 여유 |
 | 서브리퀘스트 50/invocation | 배치당 ~41 | 20명 배치 체이닝으로 해결 |
+| 서비스 바인딩 체인 32회 | 배치 수 = ⌈구독자÷20⌉ | **구독자 약 640명이 상한.** 넘으면 배치 크기 조정 또는 유료 플랜(Queues) 검토 |
 | CPU 10ms/invocation | 배치당 푸시 암호화 20건 | 통상 문제없음. 구독자 수천 명이 되면 유료 플랜($5/월) 검토 |
