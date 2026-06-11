@@ -69,12 +69,12 @@ function adminPage(season: Season, subscriberCount: number): string {
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>상번제 관리</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;max-width:480px;margin:2rem auto;padding:0 1rem;background:#10141f;color:#f0ead6}
-h1{color:#e8b54a;letter-spacing:.2em;font-size:1.3rem}
-.card{background:#1a2030;border:1px solid #2a3148;border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
-button{font:inherit;display:block;width:100%;padding:.8rem;margin:.5rem 0;background:#e8b54a;color:#1a1408;border:none;border-radius:10px;font-weight:700;cursor:pointer}
-button:active{background:#c4922f}
-#msg{color:#7fd1a8;min-height:1.4em}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;max-width:480px;margin:2rem auto;padding:0 1rem;background:#f3f5f7;color:#333;letter-spacing:-.2px;word-break:keep-all}
+h1{font-size:1.25rem;font-weight:700}
+.card{background:#fff;border:1px solid #e7ebf1;border-radius:16px;box-shadow:0 2px 10px rgba(30,50,95,.05);padding:1.1rem 1.3rem;margin:1rem 0}
+button{font:inherit;display:block;width:100%;padding:.85rem;margin:.5rem 0;background:#4978f4;color:#fff;border:none;border-radius:12px;font-weight:600;cursor:pointer}
+button:active{background:#2d56d4}
+#msg{color:#2d56d4;min-height:1.4em}
 </style>
 </head><body>
 <h1>상번제 관리</h1>
@@ -96,7 +96,7 @@ document.getElementById('toggle').onclick = async () => {
 };
 document.getElementById('testsend').onclick = async () => {
   const res = await fetch('/admin/test-send', { method: 'POST', headers });
-  document.getElementById('msg').textContent = res.ok ? '발송 시작했어요 🙏' : '실패: ' + res.status;
+  document.getElementById('msg').textContent = res.ok ? '발송을 시작했어요' : '실패: ' + res.status;
 };
 </script>
 </body></html>`;

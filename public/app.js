@@ -31,14 +31,21 @@ const pushSupported =
 const SEASON_LABEL = { summer: '하절기', winter: '동절기' };
 let vapidPublicKey = null;
 
+// "15:30" → "오후 3시 30분"
+function fmtTime(t) {
+  const [h, m] = t.split(':').map(Number);
+  const hh = h % 12 || 12;
+  return `${h < 12 ? '오전' : '오후'} ${hh}시${m ? ` ${m}분` : ''}`;
+}
+
 async function loadStatus() {
   try {
     const res = await fetch('/api/status');
     const { season, times, vapidPublicKey: key } = await res.json();
     vapidPublicKey = key;
     $('season-label').textContent = SEASON_LABEL[season] ?? season;
-    $('times-label').textContent = times.join(' / ');
-    $('opt-times-label').textContent = times.join(' / ');
+    $('times-label').textContent = times.map(fmtTime).join(' · ');
+    $('opt-times-label').textContent = times.map(fmtTime).join(' · ');
   } catch {
     $('season-label').textContent = '연결 실패';
   }
@@ -70,8 +77,8 @@ async function refreshSubUI() {
     return;
   }
   const sub = await currentSubscription();
-  $('sub-label').textContent = sub ? '켜짐 🔔' : '꺼짐';
-  $('opt-sub-label').textContent = sub ? '켜짐 🔔' : '꺼짐';
+  $('sub-label').textContent = sub ? '켜짐' : '꺼짐';
+  $('opt-sub-label').textContent = sub ? '켜짐' : '꺼짐';
   $('subscribe-btn').hidden = !!sub;
   const optBtn = $('opt-toggle-btn');
   optBtn.hidden = false;
@@ -100,7 +107,7 @@ async function subscribe() {
     });
     const res = await registerOnServer(sub);
     $('home-msg').textContent = res.ok
-      ? '알림이 켜졌어요 🙏 기도 시간에 만나요.'
+      ? '알림이 켜졌어요. 기도 시간에 만나요.'
       : '등록에 실패했어요. 잠시 후 다시 시도해 주세요.';
   } catch (e) {
     $('home-msg').textContent = '실패: ' + e.message;

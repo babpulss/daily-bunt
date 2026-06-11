@@ -6,17 +6,18 @@
 <title>상번제 — 하루 두 번 기도 알람</title>
 <meta name="description" content="구약의 상번제를 따라 하루 두 번 기도 시간을 알려드립니다.">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="상번제">
-<meta name="theme-color" content="#10141f">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <header>
-  <button id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+  <button id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <h1>상번제</h1>
   <!-- sticky header 안에 둬야 스크롤 위치와 무관하게 헤더 바로 아래에서 열린다 -->
   <nav id="menu" hidden>
@@ -29,13 +30,16 @@
 
 <main>
   <section id="panel-home" class="panel">
-    <p class="verse-line">"한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며" — 출애굽기 29:39</p>
-    <div id="status-card">
-      <p>현재 절기: <strong id="season-label">…</strong></p>
-      <p>기도 알람: <strong id="times-label">…</strong></p>
-      <p>알림 상태: <strong id="sub-label">확인 중…</strong></p>
+    <div class="hero-verse">
+      <p>한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며</p>
+      <cite>출애굽기 29:39</cite>
     </div>
-    <button id="subscribe-btn" hidden>🔔 알림 받기</button>
+    <div id="status-card">
+      <p class="card-label">기도 시간 <span id="season-label" class="chip">…</span></p>
+      <p id="times-label" class="times">…</p>
+      <p class="sub-state">알림 상태 <strong id="sub-label">확인 중…</strong></p>
+    </div>
+    <button id="subscribe-btn" hidden>알림 받기</button>
     <div id="ios-guide" hidden>
       <p><strong>아이폰은 먼저 홈 화면에 추가해야 알림을 받을 수 있어요.</strong></p>
       <ol>
@@ -97,9 +101,9 @@
   <section id="panel-options" class="panel" hidden>
     <h2>옵션</h2>
     <div id="opt-card">
-      <p>알림: <strong id="opt-sub-label">확인 중…</strong></p>
+      <p class="sub-state" style="border: none; padding: 0;">알림 상태 <strong id="opt-sub-label">확인 중…</strong></p>
       <button id="opt-toggle-btn" hidden></button>
-      <p>현재 절기 알람: <span id="opt-times-label">…</span></p>
+      <p class="hint">현재 절기 알람: <span id="opt-times-label">…</span></p>
     </div>
     <p class="hint">절기(하절기/동절기) 전환은 교회 공지에 따라 관리자가 변경합니다. 알람 시간은 자동으로 바뀌어요.</p>
     <p id="opt-msg" role="status"></p>
