@@ -216,6 +216,23 @@ blockquote cite {
   font-size: 0.85rem;
 }
 
+/* ---- 명화 ---- */
+.art { margin: 1.25rem 0 1.75rem; }
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(30, 50, 95, 0.05);
+}
+.art figcaption {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.55rem;
+}
+
 .hint { color: var(--muted); font-size: 0.9rem; }
 ol { padding-left: 1.3rem; }
 ol li { margin: 0.5rem 0; }
