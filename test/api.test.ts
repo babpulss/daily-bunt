@@ -12,11 +12,40 @@ function req(path: string, init?: RequestInit) {
   return new Request(`https://daily-bunt.example${path}`, init);
 }
 
-async function call(request: Request) {
+async function call(request: Request, testEnv: typeof env = env) {
   const ctx = createExecutionContext();
-  const res = await worker.fetch(request, env, ctx);
+  const res = await worker.fetch(request, testEnv, ctx);
   await waitOnExecutionContext(ctx);
   return res;
+}
+
+/** env.KV에 위임하면서 put 호출을 가로채는 래퍼 */
+function countingKV(onPut?: () => void) {
+  let puts = 0;
+  const kv = {
+    get: (...a: unknown[]) => (env.KV.get as Function)(...a),
+    getWithMetadata: (...a: unknown[]) => (env.KV.getWithMetadata as Function)(...a),
+    list: (...a: unknown[]) => (env.KV.list as Function)(...a),
+    delete: (...a: unknown[]) => (env.KV.delete as Function)(...a),
+    put: (...a: unknown[]) => {
+      puts++;
+      if (onPut) onPut();
+      return (env.KV.put as Function)(...a);
+    },
+  } as unknown as KVNamespace;
+  return { kv, puts: () => puts };
+}
+
+/** SELF 호출(다음 배치 킥오프)을 기록하는 스파이 */
+function selfSpy() {
+  const kicks: string[] = [];
+  const self = {
+    fetch: async (url: RequestInfo | URL) => {
+      kicks.push(url.toString());
+      return new Response('{}');
+    },
+  } as unknown as Fetcher;
+  return { self, kicks };
 }
 
 beforeEach(async () => {
@@ -40,6 +69,17 @@ describe('POST /api/subscribe', () => {
     const { value, metadata } = await env.KV.getWithMetadata(key);
     expect(JSON.parse(value!)).toEqual(sub);
     expect(metadata).toEqual(sub);
+  });
+
+  it('같은 구독 재등록은 KV 쓰기를 생략한다 (쓰기 쿼터 보호)', async () => {
+    const { kv, puts } = countingKV();
+    const testEnv = { ...env, KV: kv };
+    const subscribe = () =>
+      call(req('/api/subscribe', { method: 'POST', body: JSON.stringify(sub) }), testEnv);
+    expect((await subscribe()).status).toBe(201);
+    expect(puts()).toBe(1);
+    expect((await subscribe()).status).toBe(201);
+    expect(puts()).toBe(1); // 동일 구독은 put 생략
   });
 
   it('잘못된 페이로드는 400', async () => {
@@ -93,10 +133,32 @@ describe('/internal/send', () => {
     );
     expect(res.status).toBe(401);
   });
+  it('올바른 토큰이면 배치를 처리하고 결과를 반환한다', async () => {
+    // 메타데이터 없는 키 → 네트워크 발송 없이 청소 경로만 탄다
+    await env.KV.put('sub:no-metadata', 'x');
+    const res = await call(
+      req('/internal/send', { method: 'POST', headers: { 'X-Internal-Token': env.ADMIN_TOKEN } }),
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ sent: 0, removed: 1, failed: 0, cursor: null });
+  });
+  it('커서가 남으면 SELF로 다음 배치를 체이닝한다', async () => {
+    for (let i = 0; i < 21; i++) await env.KV.put(`sub:${String(i).padStart(2, '0')}`, 'x');
+    const { self, kicks } = selfSpy();
+    const res = await call(
+      req('/internal/send', { method: 'POST', headers: { 'X-Internal-Token': env.ADMIN_TOKEN } }),
+      { ...env, SELF: self },
+    );
+    const body = (await res.json()) as { removed: number; cursor: string | null };
+    expect(body.removed).toBe(20);
+    expect(body.cursor).toBeTruthy();
+    expect(kicks).toHaveLength(1);
+    expect(kicks[0]).toContain('cursor=');
+  });
 });
 
 describe('scheduled', () => {
-  async function runScheduled(at: string) {
+  async function runScheduled(at: string, testEnv: typeof env = env) {
     const ctx = createExecutionContext();
     await worker.scheduled(
       {
@@ -104,7 +166,7 @@ describe('scheduled', () => {
         cron: '0,30 0,1,5,6 * * *',
         noRetry() {},
       } as ScheduledController,
-      env,
+      testEnv,
       ctx,
     );
     await waitOnExecutionContext(ctx);
@@ -124,5 +186,22 @@ describe('scheduled', () => {
     await env.KV.put('config:season', 'winter');
     await runScheduled('2026-01-10T05:30:00Z');
     expect(await env.KV.get('state:lastSlot')).toBe('2026-01-10T05:30');
+  });
+
+  it('같은 슬롯이면 두 번째 크론은 발송을 다시 시작하지 않는다', async () => {
+    const { self, kicks } = selfSpy();
+    const testEnv = { ...env, SELF: self };
+    await runScheduled('2026-06-10T00:00:00Z', testEnv);
+    await runScheduled('2026-06-10T00:00:00Z', testEnv);
+    expect(kicks).toHaveLength(1);
+  });
+
+  it('lastSlot 기록이 실패해도 발송은 시작된다 (쓰기 쿼터 소진 대비)', async () => {
+    const { self, kicks } = selfSpy();
+    const { kv } = countingKV(() => {
+      throw new Error('KV put limit exceeded');
+    });
+    await runScheduled('2026-06-10T00:00:00Z', { ...env, KV: kv, SELF: self });
+    expect(kicks).toHaveLength(1);
   });
 });

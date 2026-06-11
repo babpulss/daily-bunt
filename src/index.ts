@@ -59,7 +59,12 @@ export default {
         endpoint: body.endpoint,
         keys: { p256dh: body.keys.p256dh, auth: body.keys.auth },
       };
-      await env.KV.put(await subKey(stored.endpoint), JSON.stringify(stored), { metadata: stored });
+      const key = await subKey(stored.endpoint);
+      const value = JSON.stringify(stored);
+      // 클라이언트가 열 때마다 재등록하므로, 같은 값이면 put을 생략해 쓰기 쿼터(1천/일)를 지킨다
+      if ((await env.KV.get(key)) !== value) {
+        await env.KV.put(key, value, { metadata: stored });
+      }
       return json({ ok: true }, 201);
     }
 
@@ -102,7 +107,12 @@ export default {
     const slot = slotFor(new Date(controller.scheduledTime), season);
     if (!slot) return;
     if ((await env.KV.get('state:lastSlot')) === slot) return; // 중복 발송 가드
-    await env.KV.put('state:lastSlot', slot);
+    try {
+      await env.KV.put('state:lastSlot', slot);
+    } catch (e) {
+      // 가드는 best-effort — 쓰기 쿼터 소진 등으로 실패해도 발송은 진행한다
+      console.error('[cron] lastSlot 기록 실패:', e);
+    }
     kickoffSend(env, ctx);
   },
 } satisfies ExportedHandler<Env>;

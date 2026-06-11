@@ -1,7 +1,10 @@
 import { buildPushPayload, type PushSubscription } from '@block65/webcrypto-web-push';
 import type { Env } from './index';
 
-/** 무료 플랜 서브리퀘스트 50/invocation 한도 안에서 한 배치가 처리할 구독 수 */
+/**
+ * 무료 플랜 서브리퀘스트 50/invocation 한도 안에서 한 배치가 처리할 구독 수.
+ * 서비스 바인딩 체인 깊이 한도(32회)로 인해 전체 상한은 약 32×20 = 640 구독 — README 한도 표 참고.
+ */
 export const BATCH_SIZE = 20;
 
 export interface StoredSub {
@@ -68,10 +71,20 @@ export async function sendBatch(
         sent++;
       } else {
         failed++;
+        console.error('[push] 발송 실패:', new URL(sub.endpoint).host, res.status);
       }
-    } catch {
+    } catch (e) {
       failed++;
+      console.error('[push] 발송 실패:', new URL(sub.endpoint).host, e);
     }
   }
-  return { sent, removed, failed, cursor: page.list_complete ? null : page.cursor };
+  const result: BatchResult = {
+    sent,
+    removed,
+    failed,
+    cursor: page.list_complete ? null : page.cursor,
+  };
+  // 크론 경로에선 결과가 waitUntil로 버려지므로 여기서 남겨야 관측 가능하다
+  console.log('[push] batch:', JSON.stringify(result));
+  return result;
 }
