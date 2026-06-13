@@ -17,6 +17,7 @@
   --blue: #4978f4;
   --blue-deep: #2d56d4;
   --blue-soft: #eaf0fe;
+  --col: 560px; /* 헤더·본문 공유 컬럼 폭 — 브레이크포인트마다 확장 */
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
@@ -37,15 +38,20 @@ body {
 
 /* ---- 헤더 ---- */
 header {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: calc(0.7rem + env(safe-area-inset-top)) 1rem 0.7rem;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   background: var(--card);
   z-index: 10;
+  padding-top: env(safe-area-inset-top); /* 노치까지 배경 채우기 */
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
 }
 header h1 {
   font-size: 1.1rem;
@@ -99,7 +105,7 @@ nav a:active { background: var(--blue-soft); color: var(--blue-deep); }
 
 /* ---- 본문 ---- */
 main {
-  max-width: 560px;
+  max-width: var(--col);
   margin: 0 auto;
   padding: 1.25rem 1rem 3rem;
 }
@@ -254,3 +260,47 @@ footer {
   text-align: center;
 }
 footer p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+/* ---- 반응형: 태블릿 ---- */
+@media (min-width: 768px) {
+  :root { --col: 660px; }
+  body { font-size: 17px; }
+  main { padding: 1.75rem 1.25rem 3.5rem; }
+  .panel h2 { font-size: 1.5rem; }
+  .hero-verse { padding: 2rem 1.8rem; }
+  .hero-verse p { font-size: 1.2rem; }
+  .art { margin: 1.5rem 0 2rem; }
+}
+
+/* ---- 반응형: 데스크톱 (햄버거 → 가로 내비, 넓은 읽기 폭) ---- */
+@media (min-width: 1024px) {
+  :root { --col: 780px; }
+  main { padding: 2.5rem 1.5rem 4rem; }
+  .panel h2 { font-size: 1.65rem; }
+
+  #menu-btn { display: none; }
+  #menu {
+    /* id 우선순위로 [hidden]·base nav(absolute)를 모두 덮어 가로 배치 */
+    display: flex;
+    position: static;
+    margin-left: auto;
+    gap: 0.25rem;
+    border: none;
+    box-shadow: none;
+  }
+  nav a {
+    border-top: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.98rem;
+  }
+
+  /* 액션 카드 패널은 너무 넓어지지 않게 가운데 좁은 폭으로 */
+  #panel-home, #panel-options { max-width: 480px; margin: 0 auto; }
+}
+
+/* ---- 포인터(마우스) 환경에서만 호버 ---- */
+@media (hover: hover) {
+  nav a:hover { background: var(--blue-soft); color: var(--blue-deep); }
+  #subscribe-btn:hover, #opt-toggle-btn:hover { background: var(--blue-deep); }
+}
