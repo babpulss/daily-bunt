@@ -6,7 +6,8 @@
     "dev": "wrangler dev --test-scheduled",
     "test": "vitest run",
     "deploy": "wrangler deploy",
-    "icons": "uv run scripts/gen_icons.py"
+    "icons": "uv run scripts/gen_icons.py",
+    "font": "uv run scripts/gen_font.py"
   },
   "dependencies": {
     "@block65/webcrypto-web-push": "^1.0.2"

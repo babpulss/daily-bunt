@@ -1,3 +1,13 @@
+/* watv.org와 동일한 Pretendard — 페이지에서 쓰는 글자만 서브셋해 셀프호스팅(동일 출처·오프라인 가능).
+   글자 추가 시 `bun run font`로 재생성. */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/pretendard-subset.woff2") format("woff2");
+}
+
 :root {
   --bg: #f3f5f7;
   --card: #ffffff;
