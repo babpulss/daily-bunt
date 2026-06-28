@@ -55,6 +55,43 @@ describe('i18n storage helpers', () => {
     writeStoredLang('fr', storage as Storage);
     expect(readStoredLang(storage as Storage)).toBe('ko');
   });
+
+  it('swallows storage method failures', async () => {
+    const { readStoredLang, writeStoredLang } = await import('../public/i18n.js');
+    const storage = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    };
+
+    expect(readStoredLang(storage as unknown as Storage)).toBeNull();
+    expect(() => writeStoredLang('en', storage as unknown as Storage)).not.toThrow();
+  });
+
+  it('swallows blocked global localStorage access', async () => {
+    const { readStoredLang, writeStoredLang } = await import('../public/i18n.js');
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get: () => {
+        throw new Error('blocked');
+      },
+    });
+
+    try {
+      expect(readStoredLang()).toBeNull();
+      expect(() => writeStoredLang('en')).not.toThrow();
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(globalThis, 'localStorage', descriptor);
+      } else {
+        Reflect.deleteProperty(globalThis, 'localStorage');
+      }
+    }
+  });
 });
 
 describe('i18n formatting and dictionaries', () => {

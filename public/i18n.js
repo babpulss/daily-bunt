@@ -25,17 +25,19 @@ export function resolveLang({ search = '', storedLang = null, browserLanguages =
   return DEFAULT_LANG;
 }
 
-export function readStoredLang(storage = globalThis.localStorage) {
+export function readStoredLang(storage) {
   try {
-    return storage?.getItem(STORAGE_KEY) ?? null;
+    const target = storage ?? globalThis.localStorage;
+    return target?.getItem(STORAGE_KEY) ?? null;
   } catch {
     return null;
   }
 }
 
-export function writeStoredLang(lang, storage = globalThis.localStorage) {
+export function writeStoredLang(lang, storage) {
   try {
-    storage?.setItem(STORAGE_KEY, normalizeLang(lang));
+    const target = storage ?? globalThis.localStorage;
+    target?.setItem(STORAGE_KEY, normalizeLang(lang));
   } catch {
     // Persistence is optional. The visible language switch still succeeds.
   }
