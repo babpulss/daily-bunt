@@ -42,6 +42,21 @@ describe('i18n language resolution', () => {
   });
 });
 
+describe('i18n storage helpers', () => {
+  it('reads and writes stored language safely', async () => {
+    const { readStoredLang, writeStoredLang } = await import('../public/i18n.js');
+    const values = new Map<string, string>();
+    const storage = {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+    };
+    writeStoredLang('en', storage as Storage);
+    expect(readStoredLang(storage as Storage)).toBe('en');
+    writeStoredLang('fr', storage as Storage);
+    expect(readStoredLang(storage as Storage)).toBe('ko');
+  });
+});
+
 describe('i18n formatting and dictionaries', () => {
   it('formats prayer times in the active language', () => {
     expect(formatTime('ko', '09:00')).toBe('오전 9시');
