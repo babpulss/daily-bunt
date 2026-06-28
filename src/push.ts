@@ -13,6 +13,12 @@ export function normalizeLang(value: unknown): SupportedLang {
   return value === 'en' ? 'en' : 'ko';
 }
 
+export function notificationDataForLang(lang: unknown) {
+  return normalizeLang(lang) === 'en'
+    ? { title: 'Daily Burnt Offering', body: '🙏 Time for daily prayer', lang: 'en' as const }
+    : { title: '상번제', body: '🙏 상번제 기도 시간입니다', lang: 'ko' as const };
+}
+
 export interface StoredSub {
   endpoint: string;
   keys: { p256dh: string; auth: string };
@@ -32,11 +38,6 @@ export interface BatchResult {
   cursor: string | null;
 }
 
-const MESSAGE = JSON.stringify({
-  title: '상번제',
-  body: '🙏 상번제 기도 시간입니다',
-});
-
 /**
  * KV 한 페이지(BATCH_SIZE개)의 구독에 Web Push를 발송한다.
  * 구독 본문은 KV metadata에서 바로 읽어 sub당 get 1회를 아낀다.
@@ -46,6 +47,7 @@ export async function sendBatch(
   env: Env,
   cursor: string | undefined,
   fetchFn: typeof fetch = fetch,
+  buildPayload: typeof buildPushPayload = buildPushPayload,
 ): Promise<BatchResult> {
   const vapid = {
     subject: env.VAPID_SUBJECT,
@@ -65,8 +67,11 @@ export async function sendBatch(
       continue;
     }
     try {
-      const payload = await buildPushPayload(
-        { data: MESSAGE, options: { ttl: 3600, urgency: 'high' } },
+      const payload = await buildPayload(
+        {
+          data: JSON.stringify(notificationDataForLang(sub.lang)),
+          options: { ttl: 3600, urgency: 'high' },
+        },
         sub as PushSubscription,
         vapid,
       );

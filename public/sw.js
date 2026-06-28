@@ -2,18 +2,19 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
-  let data = { title: '상번제', body: '🙏 상번제 기도 시간입니다' };
+  let data = { title: '상번제', body: '🙏 상번제 기도 시간입니다', lang: 'ko' };
   try {
     data = { ...data, ...event.data.json() };
   } catch {
     // 페이로드가 없거나 JSON이 아니면 고정 메시지 사용
   }
+  const lang = data.lang === 'en' ? 'en' : 'ko';
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
-      lang: 'ko',
+      lang,
     }),
   );
 });
