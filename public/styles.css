@@ -18,6 +18,7 @@
   --blue-deep: #2d56d4;
   --blue-soft: #eaf0fe;
   --col: 560px; /* 헤더·본문 공유 컬럼 폭 — 브레이크포인트마다 확장 */
+  --header-col: var(--col);
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
@@ -49,7 +50,7 @@ header {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  max-width: var(--col);
+  max-width: var(--header-col);
   margin: 0 auto;
   padding: 0.7rem 1rem;
 }
@@ -299,7 +300,7 @@ footer p { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
 /* ---- 반응형: 데스크톱 (햄버거 → 가로 내비, 넓은 읽기 폭) ---- */
 @media (min-width: 1024px) {
-  :root { --col: 780px; }
+  :root { --col: 780px; --header-col: 1040px; }
   main { padding: 2.5rem 1.5rem 4rem; }
   .panel h2 { font-size: 1.65rem; }
 

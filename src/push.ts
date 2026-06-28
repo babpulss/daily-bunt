@@ -10,7 +10,9 @@ export const BATCH_SIZE = 20;
 export type SupportedLang = 'ko' | 'en';
 
 export function normalizeLang(value: unknown): SupportedLang {
-  return value === 'en' ? 'en' : 'ko';
+  if (typeof value !== 'string') return 'ko';
+  const lang = value.toLowerCase();
+  return lang === 'en' || lang.startsWith('en-') ? 'en' : 'ko';
 }
 
 export function notificationDataForLang(lang: unknown) {

@@ -17,6 +17,8 @@ let activeLang = resolveLang({
 });
 let statusCache = null;
 let vapidPublicKey = null;
+let homeMsgState = null;
+let optMsgState = null;
 
 function tr(key) {
   return t(activeLang, key);
@@ -27,6 +29,7 @@ function applyCurrentLanguage() {
   const selector = $('lang-select');
   if (selector) selector.value = activeLang;
   renderStatus();
+  renderMessages();
 }
 
 const menu = $('menu');
@@ -64,6 +67,35 @@ function renderStatus() {
   const timesText = formatTimes(activeLang, times);
   $('times-label').textContent = timesText;
   $('opt-times-label').textContent = timesText;
+}
+
+function renderMessage(target, state) {
+  target.textContent = state ? tr(state.key) + state.detail : '';
+}
+
+function renderMessages() {
+  renderMessage($('home-msg'), homeMsgState);
+  renderMessage($('opt-msg'), optMsgState);
+}
+
+function setHomeMsg(key, detail = '') {
+  homeMsgState = key ? { key, detail } : null;
+  renderMessages();
+}
+
+function setOptMsg(key, detail = '') {
+  optMsgState = key ? { key, detail } : null;
+  renderMessages();
+}
+
+async function syncServiceWorkerLang() {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    reg.active?.postMessage({ type: 'set-lang', lang: activeLang });
+  } catch {
+    // 언어 동기화 실패는 다음 앱 열기/구독 등록에서 복구된다
+  }
 }
 
 async function loadStatus() {
@@ -125,7 +157,7 @@ async function subscribe() {
     const reg = await navigator.serviceWorker.ready;
     const permission = await Notification.requestPermission();
     if (permission !== 'granted') {
-      $('home-msg').textContent = tr('status.permissionBlocked');
+      setHomeMsg('status.permissionBlocked');
       return;
     }
     const sub = await reg.pushManager.subscribe({
@@ -133,9 +165,9 @@ async function subscribe() {
       applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
     });
     const res = await registerOnServer(sub);
-    $('home-msg').textContent = res.ok ? tr('status.subscribed') : tr('status.subscribeFailed');
+    setHomeMsg(res.ok ? 'status.subscribed' : 'status.subscribeFailed');
   } catch (e) {
-    $('home-msg').textContent = tr('status.failedPrefix') + e.message;
+    setHomeMsg('status.failedPrefix', e.message);
   }
   refreshSubUI();
 }
@@ -149,7 +181,7 @@ async function unsubscribe() {
       body: JSON.stringify({ endpoint: sub.endpoint }),
     });
     await sub.unsubscribe();
-    $('opt-msg').textContent = tr('status.unsubscribed');
+    setOptMsg('status.unsubscribed');
   }
   refreshSubUI();
 }
@@ -163,6 +195,7 @@ $('lang-select').addEventListener('change', async (event) => {
   activeLang = normalizeLang(event.target.value);
   writeStoredLang(activeLang);
   applyCurrentLanguage();
+  syncServiceWorkerLang();
   await refreshSubUI();
   const sub = await currentSubscription();
   if (sub) await registerOnServer(sub);
@@ -174,6 +207,7 @@ applyCurrentLanguage();
   if ('serviceWorker' in navigator) {
     try {
       await navigator.serviceWorker.register('/sw.js');
+      syncServiceWorkerLang();
     } catch {
       // The page still works without service worker registration.
     }

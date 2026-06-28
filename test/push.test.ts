@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { notificationDataForLang, sendBatch, subKey } from '../src/push';
+import { normalizeLang as normalizePushLang, notificationDataForLang, sendBatch, subKey } from '../src/push';
 
 /** 브라우저 구독처럼 유효한 P-256 키를 가진 테스트 구독 생성 */
 async function makeSubscription(endpoint: string) {
@@ -29,7 +29,13 @@ beforeEach(async () => {
 
 describe('notificationDataForLang', () => {
   it('지원 언어와 fallback 알림 문구를 반환한다', () => {
+    expect(normalizePushLang('en-US')).toBe('en');
     expect(notificationDataForLang('en')).toEqual({
+      title: 'Daily Burnt Offering',
+      body: '🙏 Time for daily prayer',
+      lang: 'en',
+    });
+    expect(notificationDataForLang('en-US')).toEqual({
       title: 'Daily Burnt Offering',
       body: '🙏 Time for daily prayer',
       lang: 'en',

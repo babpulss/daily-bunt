@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import appScript from '../public/app.js?raw';
 import html from '../public/index.html?raw';
 import manifest from '../public/manifest.webmanifest?raw';
+import swScript from '../public/sw.js?raw';
 import { ABOUT_SECTIONS } from '../public/i18n.js';
 
 const serialized = (lang: 'ko' | 'en') => JSON.stringify(ABOUT_SECTIONS[lang]);
@@ -57,5 +59,19 @@ describe('public shell', () => {
   it('설치 manifest에 영어 이름과 설명을 포함한다', () => {
     expect(manifest).toContain('Daily Burnt Offering');
     expect(manifest).toContain('Twice-daily prayer reminder');
+  });
+
+  it('언어 변경 시 기존 런타임 메시지를 다시 렌더링한다', () => {
+    expect(appScript).toContain('let homeMsgState');
+    expect(appScript).toContain('let optMsgState');
+    expect(appScript).toContain('renderMessages();');
+    expect(appScript).toContain("'status.subscribed'");
+    expect(appScript).toContain("setOptMsg('status.unsubscribed')");
+  });
+
+  it('서비스 워커 재구독은 저장된 언어를 함께 등록한다', () => {
+    expect(appScript).toContain("postMessage({ type: 'set-lang', lang: activeLang })");
+    expect(swScript).toContain("self.addEventListener('message'");
+    expect(swScript).toContain("body: JSON.stringify({ ...sub.toJSON(), lang })");
   });
 });
