@@ -48,6 +48,7 @@ describe('i18n formatting and dictionaries', () => {
     expect(formatTime('ko', '14:30')).toBe('오후 2시 30분');
     expect(formatTime('en', '09:00')).toBe('9:00 AM');
     expect(formatTime('en', '14:30')).toBe('2:30 PM');
+    expect(formatTimes('ko', ['09:00', '15:00'])).toBe('오전 9시 · 오후 3시');
     expect(formatTimes('en', ['09:00', '15:00'])).toBe('9:00 AM · 3:00 PM');
   });
 
