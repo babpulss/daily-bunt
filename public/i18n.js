@@ -253,3 +253,61 @@ export function notificationDataForLang(lang) {
     ? { title: 'Daily Burnt Offering', body: '🙏 Time for daily prayer', lang: 'en' }
     : { title: '상번제', body: '🙏 상번제 기도 시간입니다', lang: 'ko' };
 }
+
+function createNode(doc, section) {
+  if (section.type === 'p' || section.type === 'hint') {
+    const p = doc.createElement('p');
+    if (section.type === 'hint') p.className = 'hint';
+    if (section.html) p.innerHTML = section.html;
+    else p.textContent = section.text;
+    return p;
+  }
+  if (section.type === 'quote') {
+    const blockquote = doc.createElement('blockquote');
+    const p = doc.createElement('p');
+    const cite = doc.createElement('cite');
+    p.textContent = section.text;
+    cite.textContent = section.cite;
+    blockquote.append(p, cite);
+    return blockquote;
+  }
+  if (section.type === 'figure') {
+    const figure = doc.createElement('figure');
+    const img = doc.createElement('img');
+    const caption = doc.createElement('figcaption');
+    figure.className = 'art';
+    img.src = section.src;
+    img.alt = section.alt;
+    img.loading = 'lazy';
+    img.width = section.width;
+    img.height = section.height;
+    caption.textContent = section.caption;
+    figure.append(img, caption);
+    return figure;
+  }
+  return doc.createTextNode('');
+}
+
+export function renderAbout(lang, doc = document) {
+  const target = doc.getElementById('about-content');
+  if (!target) return;
+  target.replaceChildren(...ABOUT_SECTIONS[normalizeLang(lang)].map((section) => createNode(doc, section)));
+}
+
+export function applyLanguage(lang, doc = document) {
+  const activeLang = normalizeLang(lang);
+  doc.documentElement.lang = activeLang;
+  doc.title = t(activeLang, 'meta.title');
+  const metaDescription = doc.querySelector('meta[name="description"]');
+  if (metaDescription) metaDescription.setAttribute('content', t(activeLang, 'meta.description'));
+  for (const el of doc.querySelectorAll('[data-i18n]')) {
+    el.textContent = t(activeLang, el.dataset.i18n);
+  }
+  for (const el of doc.querySelectorAll('[data-i18n-html]')) {
+    el.innerHTML = t(activeLang, el.dataset.i18nHtml);
+  }
+  for (const el of doc.querySelectorAll('[data-i18n-aria-label]')) {
+    el.setAttribute('aria-label', t(activeLang, el.dataset.i18nAriaLabel));
+  }
+  renderAbout(activeLang, doc);
+}

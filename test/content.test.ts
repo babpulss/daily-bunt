@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import html from '../public/index.html?raw';
+import manifest from '../public/manifest.webmanifest?raw';
+import { ABOUT_SECTIONS } from '../public/i18n.js';
+
+const serialized = (lang: 'ko' | 'en') => JSON.stringify(ABOUT_SECTIONS[lang]);
+const indexOfSection = (lang: 'ko' | 'en', needle: string) =>
+  ABOUT_SECTIONS[lang].findIndex((section) => JSON.stringify(section).includes(needle));
 
 describe('상번제란? 십자가 연결 콘텐츠', () => {
   it('사가랴 이후, 신약 성도 정시기도 예시 이전에 십자가 단락을 둔다', () => {
-    const zacharias = html.indexOf('/art/zacharias.jpg');
-    const crucifixion = html.indexOf('/art/crucifixion.jpg');
-    const newTestamentPrayer = html.indexOf('신약 시대의 성도들도 상번제의 시간을 따라');
+    const zacharias = indexOfSection('ko', '/art/zacharias.jpg');
+    const crucifixion = indexOfSection('ko', '/art/crucifixion.jpg');
+    const newTestamentPrayer = indexOfSection('ko', '신약 시대의 성도들도 상번제의 시간을 따라');
 
     expect(zacharias).toBeGreaterThan(-1);
     expect(crucifixion).toBeGreaterThan(zacharias);
@@ -13,18 +19,43 @@ describe('상번제란? 십자가 연결 콘텐츠', () => {
   });
 
   it('마가복음 15장 시간과 희생제물 중심 해석을 포함한다', () => {
-    expect(html).toContain('마가복음 15:25');
-    expect(html).toContain('마가복음 15:33-37');
-    expect(html).toContain('제삼시');
-    expect(html).toContain('제구시');
-    expect(html).toContain('오전 9시 무렵');
-    expect(html).toContain('오후 3시 무렵');
-    expect(html).toContain('희생제물이 되심으로 그 실체를 이루셨습니다');
-    expect(html).toContain('희생제물이 되신 그리스도를 의지해 하나님께 나아갑니다');
+    const text = serialized('ko');
+    expect(text).toContain('마가복음 15:25');
+    expect(text).toContain('마가복음 15:33-37');
+    expect(text).toContain('제삼시');
+    expect(text).toContain('제구시');
+    expect(text).toContain('오전 9시 무렵');
+    expect(text).toContain('오후 3시 무렵');
+    expect(text).toContain('희생제물이 되심으로 그 실체를 이루셨습니다');
+    expect(text).toContain('희생제물이 되신 그리스도를 의지해 하나님께 나아갑니다');
   });
 
   it('예수님이 기도 시간에 기도하셨다는 해석을 추가하지 않는다', () => {
-    expect(html).not.toContain('예수님도 기도 시간에 기도');
-    expect(html).not.toContain('예수님은 기도 시간에 친히 기도');
+    const text = serialized('ko');
+    expect(text).not.toContain('예수님도 기도 시간에 기도');
+    expect(text).not.toContain('예수님은 기도 시간에 친히 기도');
+  });
+
+  it('영어 콘텐츠는 KJV 인용과 동일한 십자가 흐름을 포함한다', () => {
+    const text = serialized('en');
+    expect(text).toContain('Exodus 29:38-39, 42 (KJV)');
+    expect(text).toContain('Mark 15:25 (KJV)');
+    expect(text).toContain('Mark 15:33-37 (KJV)');
+    expect(text).toContain('Christ, the true sacrifice');
+    expect(text).toContain('(KJV)');
+  });
+});
+
+describe('public shell', () => {
+  it('언어 선택기와 module script를 포함한다', () => {
+    expect(html).toContain('id="lang-select"');
+    expect(html).toContain('data-i18n="nav.about"');
+    expect(html).toContain('id="about-content"');
+    expect(html).toContain('<script type="module" src="/app.js"></script>');
+  });
+
+  it('설치 manifest에 영어 이름과 설명을 포함한다', () => {
+    expect(manifest).toContain('Daily Burnt Offering');
+    expect(manifest).toContain('Twice-daily prayer reminder');
   });
 });

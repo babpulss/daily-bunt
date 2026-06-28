@@ -18,14 +18,20 @@
 <body>
 <header>
   <div class="bar">
-    <button id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-    <h1>상번제</h1>
-    <!-- 모바일: 햄버거 드롭다운 / 데스크톱: 가로 내비 (CSS로 전환). sticky header 안에 둬야 스크롤 위치와 무관하게 헤더 바로 아래에서 열린다 -->
+    <button id="menu-btn" aria-label="메뉴 열기" data-i18n-aria-label="menu.open" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <h1 data-i18n="app.title">상번제</h1>
+    <div class="lang-control">
+      <label class="sr-only" for="lang-select" data-i18n="lang.label">언어 선택</label>
+      <select id="lang-select" aria-label="언어 선택">
+        <option value="ko" selected data-i18n="lang.ko">한국어</option>
+        <option value="en" data-i18n="lang.en">English</option>
+      </select>
+    </div>
     <nav id="menu" hidden>
-      <a href="#home" data-panel="home">홈</a>
-      <a href="#about" data-panel="about">상번제란?</a>
-      <a href="#install" data-panel="install">설치 안내</a>
-      <a href="#options" data-panel="options">옵션</a>
+      <a href="#home" data-panel="home" data-i18n="nav.home">홈</a>
+      <a href="#about" data-panel="about" data-i18n="nav.about">상번제란?</a>
+      <a href="#install" data-panel="install" data-i18n="nav.install">설치 안내</a>
+      <a href="#options" data-panel="options" data-i18n="nav.options">옵션</a>
     </nav>
   </div>
 </header>
@@ -33,144 +39,61 @@
 <main>
   <section id="panel-home" class="panel">
     <div class="hero-verse">
-      <p>한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며</p>
-      <cite>출애굽기 29:39</cite>
+      <p data-i18n="home.verse">한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며</p>
+      <cite data-i18n="home.verseCite">출애굽기 29:39</cite>
     </div>
     <div id="status-card">
-      <p class="card-label">기도 시간 <span id="season-label" class="chip">…</span></p>
+      <p class="card-label"><span data-i18n="home.prayerTime">기도 시간</span> <span id="season-label" class="chip">…</span></p>
       <p id="times-label" class="times">…</p>
-      <p class="sub-state">알림 상태 <strong id="sub-label">확인 중…</strong></p>
+      <p class="sub-state"><span data-i18n="home.notificationState">알림 상태</span> <strong id="sub-label" data-i18n="home.checking">확인 중…</strong></p>
     </div>
-    <button id="subscribe-btn" hidden>알림 받기</button>
+    <button id="subscribe-btn" hidden data-i18n="home.subscribe">알림 받기</button>
     <div id="ios-guide" hidden>
-      <p><strong>아이폰은 먼저 홈 화면에 추가해야 알림을 받을 수 있어요.</strong></p>
+      <p><strong data-i18n="home.iosTitle">아이폰은 먼저 홈 화면에 추가해야 알림을 받을 수 있어요.</strong></p>
       <ol>
-        <li>사파리 하단의 <strong>공유 버튼</strong> (□↑) 탭</li>
-        <li><strong>"홈 화면에 추가"</strong> 선택</li>
-        <li>홈 화면에 생긴 <strong>상번제</strong> 앱을 열고 "알림 받기" 탭</li>
+        <li data-i18n="home.iosStep1">사파리 하단의 공유 버튼 (□↑) 탭</li>
+        <li data-i18n="home.iosStep2">"홈 화면에 추가" 선택</li>
+        <li data-i18n="home.iosStep3">홈 화면에 생긴 상번제 앱을 열고 "알림 받기" 탭</li>
       </ol>
     </div>
     <p id="home-msg" role="status"></p>
   </section>
 
   <section id="panel-about" class="panel" hidden>
-    <h2>상번제란?</h2>
-    <p>상번제(常燔祭)는 "항상 드리는 번제"라는 뜻으로, 구약에서 이스라엘이 <strong>매일 아침과 저녁 두 번</strong> 하나님께 드리던 제사입니다.</p>
-    <blockquote>
-      <p>네가 단 위에 드릴 것은 이러하니라 매일 일년 된 어린 양 두 마리니 한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며 … 이는 너희가 대대로 여호와 앞 회막문에서 늘 드릴 번제라 내가 거기서 너희와 만나고 네게 말하리라</p>
-      <cite>출애굽기 29:38-39, 42 (개역한글)</cite>
-    </blockquote>
-    <blockquote>
-      <p>일년되고 흠 없는 수양을 매일 둘씩 상번제로 드리되 한 어린 양은 아침에 드리고 한 어린 양은 해 질 때에 드릴 것이요 … 이는 시내산에서 정한 상번제로서 여호와께 드리는 향기로운 화제며</p>
-      <cite>민수기 28:3-4, 6 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/rubens-sacrifice.jpg" alt="제단 앞에서 제사를 드리는 제사장들" loading="lazy" width="760" height="610">
-      <figcaption>〈구약의 제사〉 — 페테르 파울 루벤스, 1626년경</figcaption>
-    </figure>
-    <p>제사가 그치고 성전이 사라진 뒤에도 이 리듬은 사라지지 않았습니다. 시편 기자는 기도가 곧 제사라고 노래합니다.</p>
-    <blockquote>
-      <p>나의 기도가 주의 앞에 분향함과 같이 되며 나의 손드는 것이 저녁 제사같이 되게 하소서</p>
-      <cite>시편 141:2 (개역한글)</cite>
-    </blockquote>
-    <p>바벨론 포로기, 성전도 제사도 멀어진 땅에서도 다니엘은 예루살렘을 향한 창을 열고 정한 시간에 무릎 꿇고 기도했습니다.</p>
-    <blockquote>
-      <p>다니엘이 이 조서에 어인이 찍힌 것을 알고도 자기 집에 돌아가서는 그 방의 예루살렘으로 향하여 열린 창에서 전에 행하던 대로 하루 세 번씩 무릎을 꿇고 기도하며 그 하나님께 감사하였더라</p>
-      <cite>다니엘 6:10 (개역한글)</cite>
-    </blockquote>
-    <p>또 한 번은 저녁 제사를 드릴 때 즈음, 기도하는 그에게 천사 가브리엘이 날아와 장차 올 일을 일러 주었습니다. 저녁 상번제의 시간이 곧 기도의 시간이었습니다.</p>
-    <blockquote>
-      <p>곧 내가 말하여 기도할 때에 이전 이상 중에 본 그 사람 가브리엘이 빨리 날아서 저녁 제사를 드릴 때 즈음에 내게 이르더니</p>
-      <cite>다니엘 9:21 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/daniel-prayer.jpg" alt="골방에서 무릎 꿇고 기도하는 다니엘" loading="lazy" width="760" height="836">
-      <figcaption>〈다니엘의 기도〉 — 에드워드 포인터, 1865</figcaption>
-    </figure>
-    <p>신약의 문턱에서도 그 시간은 살아 있었습니다. 제사장 사가랴가 성소에서 분향할 때, 온 백성은 그 분향하는 시간에 밖에서 기도하고 있었고 — 사가랴는 거기서 천사 가브리엘을 만나 세례 요한의 출생을 약속받습니다.</p>
-    <blockquote>
-      <p>제사장의 전례를 따라 제비를 뽑아 주의 성소에 들어가 분향하고 모든 백성은 그 분향하는 시간에 밖에서 기도하더니</p>
-      <cite>누가복음 1:9-10 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/zacharias.jpg" alt="성전 분향단 곁에서 천사를 만나는 제사장 사가랴" loading="lazy" width="760" height="967">
-      <figcaption>〈사가랴에게 나타난 천사〉 — 도메니코 기를란다요, 1486–1490</figcaption>
-    </figure>
-    <p>그리고 상번제의 시간은 십자가에서 가장 깊은 뜻을 드러냅니다. 예수님은 제삼시, 곧 오전 9시 무렵 십자가에 못박히셨고, 제구시, 곧 오후 3시 무렵 큰 소리를 지르시고 운명하셨습니다. 매일 아침과 저녁 드리던 어린양은 장차 오실 그리스도를 가리키고 있었고, 예수님은 우리를 위해 친히 희생제물이 되심으로 그 실체를 이루셨습니다.</p>
-    <blockquote>
-      <p>때가 제 삼시가 되어 십자가에 못 박으니라</p>
-      <cite>마가복음 15:25 (개역한글)</cite>
-    </blockquote>
-    <blockquote>
-      <p>제 육시가 되매 온 땅에 어두움이 임하여 제 구시까지 계속하더니 제 구시에 예수께서 크게 소리지르시되 `엘리 엘리 라마 사박다니 !' 하시니 이를 번역하면 [나의 하나님 나의 하나님 어찌하여 나를 버리셨나이까 ?] 하는 뜻이라 곁에 섰던 자 중 어떤 이들이 듣고 가로되 `보라 엘리야를 부른다' 하고 한사람이 달려가서 해융에 신포도주를 머금게 하여 갈대에 꿰어 마시우고 가로되 `가만 두어라 엘리야가 와서 저를 내려 주나 보자' 하더라 예수께서 큰 소리를 지르시고 운명하시다</p>
-      <cite>마가복음 15:33-37 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/crucifixion.jpg" alt="십자가에 못박히신 예수님" loading="lazy" width="760" height="1134">
-      <figcaption>〈십자가에 못박히신 그리스도〉 — 디에고 벨라스케스, 1632년경</figcaption>
-    </figure>
-    <p>그래서 신약의 기도 시간은 단순한 습관이 아닙니다. 우리는 사람의 공로가 아니라, 우리를 위해 희생제물이 되신 그리스도를 의지해 하나님께 나아갑니다.</p>
-    <p>신약 시대의 성도들도 상번제의 시간을 따라 <strong>정해진 시간에 기도</strong>했습니다. 베드로와 요한은 오후 기도 시간에 성전으로 올라갔고,</p>
-    <blockquote>
-      <p>제 구 시 기도 시간에 베드로와 요한이 성전에 올라갈새</p>
-      <cite>사도행전 3:1 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/raphael-lame-man.jpg" alt="성전 기둥 사이에서 앉은뱅이를 고치는 베드로와 요한" loading="lazy" width="760" height="489">
-      <figcaption>〈앉은뱅이를 고치는 베드로와 요한〉 — 라파엘로, 1515년경</figcaption>
-    </figure>
-    <p>같은 오후 기도 시간(제 구시), 가이사랴의 이방인 백부장 고넬료도 자기 집에서 기도하다가 환상 중에 하나님의 사자를 만났습니다.</p>
-    <blockquote>
-      <p>하루는 제 구시쯤 되어 환상 중에 밝히 보매 하나님의 사자가 들어와 가로되 고넬료야 하니</p>
-      <cite>사도행전 10:3 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/cornelius.jpg" alt="기도 중 천사를 만나 무릎 꿇은 백부장 고넬료" loading="lazy" width="760" height="574">
-      <figcaption>〈고넬료의 환상〉 — 헤르브란트 판 덴 에이크하우트, 1664</figcaption>
-    </figure>
-    <p>이튿날 베드로도 한낮의 기도 시간에 지붕에 올라가 기도하다가, 부정한 짐승이 담긴 보자기가 하늘에서 내려오는 환상을 보았습니다. 두 사람의 기도가 같은 기도 시간 위에서 만나, 이방인에게 복음이 열리는 전환점이 되었습니다.</p>
-    <blockquote>
-      <p>이튿날 저희가 행하여 성에 가까이 갔을 그 때에 베드로가 기도하려고 지붕에 올라가니 시간은 제 육시더라 시장하여 먹고자 하매 사람이 준비할 때에 비몽사몽간에 하늘이 열리며 한 그릇이 내려 오는 것을 보니 큰 보자기 같고 네 귀를 매어 땅에 드리웠더라 그 안에는 땅에 있는 각색 네발 가진 짐승과 기는 것과 공중에 나는 것들이 있는데 또 소리가 있으되 베드로야 일어나 잡아 먹으라 하거늘 베드로가 가로되 주여 그럴 수 없나이다 속되고 깨끗지 아니한 물건을 내가 언제든지 먹지 아니하였삽나이다 한대 또 두 번째 소리 있으되 하나님께서 깨끗케 하신 것을 네가 속되다 하지 말라 하더라 이런 일이 세 번 있은 후 그 그릇이 곧 하늘로 올리워 가니라</p>
-      <cite>사도행전 10:9-16 (개역한글)</cite>
-    </blockquote>
-    <figure class="art">
-      <img src="/art/fetti-vision.jpg" alt="하늘에서 내려오는 짐승이 담긴 보자기를 보는 베드로" loading="lazy" width="760" height="982">
-      <figcaption>〈베드로의 환상〉 — 도메니코 페티, 1619년경</figcaption>
-    </figure>
-    <p>그래서 우리도 아침과 오후, <strong>하루 두 번</strong> 하던 일을 멈추고 하나님 앞에 나아갑니다.</p>
-    <p class="hint">기도 시간 — 하절기: 오전 9시 · 오후 3시 / 동절기: 오전 10시 · 오후 2시 30분</p>
+    <h2 data-i18n="about.title">상번제란?</h2>
+    <div id="about-content"></div>
   </section>
 
   <section id="panel-install" class="panel" hidden>
-    <h2>설치 안내</h2>
-    <h3>아이폰 (iOS 16.4 이상)</h3>
+    <h2 data-i18n="install.title">설치 안내</h2>
+    <h3 data-i18n="install.iosHeading">아이폰 (iOS 16.4 이상)</h3>
     <ol>
-      <li><strong>사파리</strong>로 이 페이지를 엽니다. 카카오톡 안에서 열렸다면 우측 하단 메뉴에서 <strong>"Safari로 열기"</strong>를 먼저 눌러 주세요.</li>
-      <li>하단 가운데 <strong>공유 버튼</strong> (□↑)을 탭합니다.</li>
-      <li>아래로 내려 <strong>"홈 화면에 추가"</strong>를 선택합니다.</li>
-      <li>홈 화면에 생긴 <strong>상번제</strong> 앱을 열고 <strong>"알림 받기"</strong>를 탭한 뒤 허용해 주세요.</li>
+      <li data-i18n="install.ios1">사파리로 이 페이지를 엽니다. 카카오톡 안에서 열렸다면 우측 하단 메뉴에서 "Safari로 열기"를 먼저 눌러 주세요.</li>
+      <li data-i18n="install.ios2">하단 가운데 공유 버튼 (□↑)을 탭합니다.</li>
+      <li data-i18n="install.ios3">아래로 내려 "홈 화면에 추가"를 선택합니다.</li>
+      <li data-i18n="install.ios4">홈 화면에 생긴 상번제 앱을 열고 "알림 받기"를 탭한 뒤 허용해 주세요.</li>
     </ol>
-    <h3>안드로이드 (크롬)</h3>
+    <h3 data-i18n="install.androidHeading">안드로이드 (크롬)</h3>
     <ol>
-      <li><strong>크롬</strong>으로 이 페이지를 엽니다. 카카오톡 안에서 열렸다면 우측 상단 메뉴에서 <strong>"다른 브라우저로 열기"</strong>를 먼저 눌러 주세요.</li>
-      <li><strong>"알림 받기"</strong>를 탭하고 허용해 주세요.</li>
-      <li>(선택) 메뉴 ⋮ → <strong>"홈 화면에 추가"</strong>를 누르면 앱처럼 쓸 수 있어요.</li>
+      <li data-i18n="install.android1">크롬으로 이 페이지를 엽니다. 카카오톡 안에서 열렸다면 우측 상단 메뉴에서 "다른 브라우저로 열기"를 먼저 눌러 주세요.</li>
+      <li data-i18n="install.android2">"알림 받기"를 탭하고 허용해 주세요.</li>
+      <li data-i18n="install.android3">(선택) 메뉴 ⋮ → "홈 화면에 추가"를 누르면 앱처럼 쓸 수 있어요.</li>
     </ol>
   </section>
 
   <section id="panel-options" class="panel" hidden>
-    <h2>옵션</h2>
+    <h2 data-i18n="options.title">옵션</h2>
     <div id="opt-card">
-      <p class="sub-state" style="border: none; padding: 0;">알림 상태 <strong id="opt-sub-label">확인 중…</strong></p>
+      <p class="sub-state" style="border: none; padding: 0;"><span data-i18n="home.notificationState">알림 상태</span> <strong id="opt-sub-label" data-i18n="home.checking">확인 중…</strong></p>
       <button id="opt-toggle-btn" hidden></button>
-      <p class="hint">현재 절기 알람: <span id="opt-times-label">…</span></p>
+      <p class="hint"><span data-i18n="options.currentTimes">현재 절기 알람:</span> <span id="opt-times-label">…</span></p>
     </div>
-    <p class="hint">절기(하절기/동절기) 전환은 관리자가 변경합니다. 알람 시간은 자동으로 바뀌어요.</p>
+    <p class="hint" data-i18n="options.seasonAdmin">절기(하절기/동절기) 전환은 관리자가 변경합니다. 알람 시간은 자동으로 바뀌어요.</p>
     <p id="opt-msg" role="status"></p>
   </section>
 </main>
 
-<footer><p>매일 두 번, 하나님 앞에 — 출애굽기 29:38-42</p></footer>
-<script src="/app.js"></script>
+<footer><p data-i18n="footer">매일 두 번, 하나님 앞에 — 출애굽기 29:38-42</p></footer>
+<script type="module" src="/app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "name": "상번제",
+  "name": "상번제 Daily Burnt Offering",
   "short_name": "상번제",
-  "description": "하루 두 번 상번제 기도 알람",
+  "description": "하루 두 번 상번제 기도 알람 / Twice-daily prayer reminder",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3f5f7",

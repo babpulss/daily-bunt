@@ -59,6 +59,31 @@ header h1 {
   letter-spacing: -0.3px;
   margin: 0;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.lang-control {
+  margin-left: auto;
+}
+.lang-control select {
+  max-width: 7.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  padding: 0.38rem 0.45rem;
+}
 #menu-btn {
   display: flex;
   flex-direction: column;
@@ -283,7 +308,7 @@ footer p { font-size: 0.85rem; color: var(--muted); margin: 0; }
     /* id 우선순위로 [hidden]·base nav(absolute)를 모두 덮어 가로 배치 */
     display: flex;
     position: static;
-    margin-left: auto;
+    margin-left: 0;
     gap: 0.25rem;
     border: none;
     box-shadow: none;
