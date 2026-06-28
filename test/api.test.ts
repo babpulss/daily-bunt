@@ -67,8 +67,23 @@ describe('POST /api/subscribe', () => {
     expect(res.status).toBe(201);
     const key = await subKey(sub.endpoint);
     const { value, metadata } = await env.KV.getWithMetadata(key);
-    expect(JSON.parse(value!)).toEqual(sub);
-    expect(metadata).toEqual(sub);
+    expect(JSON.parse(value!)).toEqual({ ...sub, lang: 'ko' });
+    expect(metadata).toEqual({ ...sub, lang: 'ko' });
+  });
+
+  it('구독 언어를 metadata에 저장한다', async () => {
+    const res = await call(
+      req('/api/subscribe', {
+        method: 'POST',
+        body: JSON.stringify({ ...sub, lang: 'en' }),
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    expect(res.status).toBe(201);
+    const key = await subKey(sub.endpoint);
+    const { value, metadata } = await env.KV.getWithMetadata(key);
+    expect(JSON.parse(value!)).toEqual({ ...sub, lang: 'en' });
+    expect(metadata).toEqual({ ...sub, lang: 'en' });
   });
 
   it('같은 구독 재등록은 KV 쓰기를 생략한다 (쓰기 쿼터 보호)', async () => {

@@ -1,5 +1,5 @@
 import { handleAdmin } from './admin';
-import { sendBatch, subKey, type StoredSub } from './push';
+import { normalizeLang, sendBatch, subKey, type StoredSub } from './push';
 import { KST_TIMES, parseSeason, slotFor } from './schedule';
 
 export interface Env {
@@ -28,8 +28,11 @@ function isValidSub(value: unknown): value is StoredSub {
     typeof sub.keys.p256dh === 'string' &&
     typeof sub.keys.auth === 'string' &&
     // KV metadata 한도(1024B) 안에 들어가야 list만으로 발송 가능
-    JSON.stringify({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } })
-      .length <= 900
+    JSON.stringify({
+      endpoint: sub.endpoint,
+      keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
+      lang: normalizeLang((sub as { lang?: unknown }).lang),
+    }).length <= 900
   );
 }
 
@@ -58,6 +61,7 @@ export default {
       const stored: StoredSub = {
         endpoint: body.endpoint,
         keys: { p256dh: body.keys.p256dh, auth: body.keys.auth },
+        lang: normalizeLang((body as { lang?: unknown }).lang),
       };
       const key = await subKey(stored.endpoint);
       const value = JSON.stringify(stored);

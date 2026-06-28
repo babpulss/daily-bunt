@@ -7,9 +7,16 @@ import type { Env } from './index';
  */
 export const BATCH_SIZE = 20;
 
+export type SupportedLang = 'ko' | 'en';
+
+export function normalizeLang(value: unknown): SupportedLang {
+  return value === 'en' ? 'en' : 'ko';
+}
+
 export interface StoredSub {
   endpoint: string;
   keys: { p256dh: string; auth: string };
+  lang?: SupportedLang;
 }
 
 export async function subKey(endpoint: string): Promise<string> {
