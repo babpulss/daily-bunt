@@ -11,16 +11,20 @@ describe('parseSeason', () => {
 });
 
 describe('slotFor', () => {
-  it('하절기: UTC 00:00, 06:00에만 슬롯 반환 (KST 9시/15시)', () => {
-    expect(slotFor(new Date('2026-06-10T00:00:00Z'), 'summer')).toBe('2026-06-10T00:00');
-    expect(slotFor(new Date('2026-06-10T06:00:00Z'), 'summer')).toBe('2026-06-10T06:00');
+  it('하절기: 목표 UTC 00:00, 06:00의 1분 전에 목표 슬롯을 반환한다 (KST 8:59/14:59 실행)', () => {
+    expect(slotFor(new Date('2026-06-09T23:59:00Z'), 'summer')).toBe('2026-06-10T00:00');
+    expect(slotFor(new Date('2026-06-10T05:59:00Z'), 'summer')).toBe('2026-06-10T06:00');
+    expect(slotFor(new Date('2026-06-10T00:00:00Z'), 'summer')).toBeNull();
+    expect(slotFor(new Date('2026-06-10T06:00:00Z'), 'summer')).toBeNull();
     expect(slotFor(new Date('2026-06-10T01:00:00Z'), 'summer')).toBeNull();
     expect(slotFor(new Date('2026-06-10T05:30:00Z'), 'summer')).toBeNull();
     expect(slotFor(new Date('2026-06-10T00:30:00Z'), 'summer')).toBeNull();
   });
-  it('동절기: UTC 01:00, 05:30에만 슬롯 반환 (KST 10시/14시30분)', () => {
-    expect(slotFor(new Date('2026-01-10T01:00:00Z'), 'winter')).toBe('2026-01-10T01:00');
-    expect(slotFor(new Date('2026-01-10T05:30:00Z'), 'winter')).toBe('2026-01-10T05:30');
+  it('동절기: 목표 UTC 01:00, 05:30의 1분 전에 목표 슬롯을 반환한다 (KST 9:59/14:29 실행)', () => {
+    expect(slotFor(new Date('2026-01-10T00:59:00Z'), 'winter')).toBe('2026-01-10T01:00');
+    expect(slotFor(new Date('2026-01-10T05:29:00Z'), 'winter')).toBe('2026-01-10T05:30');
+    expect(slotFor(new Date('2026-01-10T01:00:00Z'), 'winter')).toBeNull();
+    expect(slotFor(new Date('2026-01-10T05:30:00Z'), 'winter')).toBeNull();
     expect(slotFor(new Date('2026-01-10T00:00:00Z'), 'winter')).toBeNull();
     expect(slotFor(new Date('2026-01-10T06:00:00Z'), 'winter')).toBeNull();
   });

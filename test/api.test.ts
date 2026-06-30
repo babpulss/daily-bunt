@@ -178,7 +178,7 @@ describe('scheduled', () => {
     await worker.scheduled(
       {
         scheduledTime: Date.parse(at),
-        cron: '0,30 0,1,5,6 * * *',
+        cron: '59 23,0,5 * * *',
         noRetry() {},
       } as ScheduledController,
       testEnv,
@@ -187,27 +187,27 @@ describe('scheduled', () => {
     await waitOnExecutionContext(ctx);
   }
 
-  it('하절기 발송 시각이면 lastSlot을 기록한다', async () => {
-    await runScheduled('2026-06-10T00:00:00Z');
+  it('하절기 목표 시각 1분 전이면 목표 lastSlot을 기록한다', async () => {
+    await runScheduled('2026-06-09T23:59:00Z');
     expect(await env.KV.get('state:lastSlot')).toBe('2026-06-10T00:00');
   });
 
   it('발송 시각이 아니면 아무것도 안 한다', async () => {
-    await runScheduled('2026-06-10T01:00:00Z'); // 하절기에 UTC 01:00은 슬롯 아님
+    await runScheduled('2026-06-10T00:00:00Z'); // 하절기 목표 시각 정각은 슬롯 아님
     expect(await env.KV.get('state:lastSlot')).toBeNull();
   });
 
-  it('동절기 설정이면 동절기 슬롯에 기록한다', async () => {
+  it('동절기 설정이면 동절기 목표 시각 1분 전에 목표 슬롯을 기록한다', async () => {
     await env.KV.put('config:season', 'winter');
-    await runScheduled('2026-01-10T05:30:00Z');
+    await runScheduled('2026-01-10T05:29:00Z');
     expect(await env.KV.get('state:lastSlot')).toBe('2026-01-10T05:30');
   });
 
   it('같은 슬롯이면 두 번째 크론은 발송을 다시 시작하지 않는다', async () => {
     const { self, kicks } = selfSpy();
     const testEnv = { ...env, SELF: self };
-    await runScheduled('2026-06-10T00:00:00Z', testEnv);
-    await runScheduled('2026-06-10T00:00:00Z', testEnv);
+    await runScheduled('2026-06-09T23:59:00Z', testEnv);
+    await runScheduled('2026-06-09T23:59:00Z', testEnv);
     expect(kicks).toHaveLength(1);
   });
 
@@ -216,7 +216,7 @@ describe('scheduled', () => {
     const { kv } = countingKV(() => {
       throw new Error('KV put limit exceeded');
     });
-    await runScheduled('2026-06-10T00:00:00Z', { ...env, KV: kv, SELF: self });
+    await runScheduled('2026-06-09T23:59:00Z', { ...env, KV: kv, SELF: self });
     expect(kicks).toHaveLength(1);
   });
 });

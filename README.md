@@ -21,7 +21,7 @@ src/admin.ts     관리 페이지 (절기 전환·테스트 발송)
 public/          PWA (index.html, app.js, sw.js, manifest, icons)
 ```
 
-- **크론**: UTC `0,30 0,1,5,6 * * *`로 하루 8회 깨어나, KV의 절기 설정과 맞는 시각일 때만 발송 (한국은 서머타임이 없어 매핑 고정)
+- **크론**: UTC `59 23,0,5 * * *`, `29 5 * * *`로 목표 시각 1분 전에 깨어나, KV의 절기 설정과 맞는 시각일 때만 발송 (한국은 서머타임이 없어 매핑 고정)
 - **배치 체이닝**: 무료 플랜 서브리퀘스트 한도(50/invocation) 때문에 20명씩 발송 후 self service binding으로 다음 배치를 새 invocation으로 넘김
 - **KV metadata**: 구독 JSON을 KV 메타데이터에 저장해 `list` 한 번으로 발송 (구독당 `get` 절약)
 - **만료 청소**: 푸시 서버가 404/410을 주면 해당 구독 자동 삭제
@@ -44,7 +44,7 @@ VAPID_PRIVATE_KEY=<위와 같은 쌍>
 ADMIN_TOKEN=<openssl rand -hex 16>
 ```
 
-크론 수동 트리거: `curl "http://localhost:8787/__scheduled?cron=0,30+0,1,5,6+*+*+*"`
+크론 수동 트리거: `curl "http://localhost:8787/__scheduled?cron=59+23,0,5+*+*+*"`
 
 ## 배포 (최초 1회)
 
