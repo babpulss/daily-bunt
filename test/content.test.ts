@@ -13,7 +13,7 @@ describe('상번제란? 십자가 연결 콘텐츠', () => {
   it('사가랴 이후, 신약 성도 정시기도 예시 이전에 십자가 단락을 둔다', () => {
     const zacharias = indexOfSection('ko', '/art/zacharias.jpg');
     const crucifixion = indexOfSection('ko', '/art/crucifixion.jpg');
-    const newTestamentPrayer = indexOfSection('ko', '신약 시대의 성도들도 상번제의 시간을 따라');
+    const newTestamentPrayer = indexOfSection('ko', '신약 시대의 성도들에게도 상번제의 제삼시와 제구시의 뜻은 이어졌습니다');
 
     expect(zacharias).toBeGreaterThan(-1);
     expect(crucifixion).toBeGreaterThan(zacharias);
@@ -45,6 +45,22 @@ describe('상번제란? 십자가 연결 콘텐츠', () => {
     expect(text).toContain('Mark 15:33-37 (KJV)');
     expect(text).toContain('Christ, the true sacrifice');
     expect(text).toContain('(KJV)');
+  });
+});
+
+describe('상번제 정시기도 근거', () => {
+  it('한국어 콘텐츠는 제육시 베드로 환상을 제거하고 제삼시 오순절 근거를 포함한다', () => {
+    const text = serialized('ko');
+
+    expect(text).not.toContain('이튿날 베드로도 한낮의 기도 시간');
+    expect(text).not.toContain('사도행전 10:9-16');
+    expect(text).not.toContain('/art/fetti-vision.jpg');
+    expect(text).toContain('오순절');
+    expect(text).toContain('성령');
+    expect(text).toContain('제 삼시');
+    expect(text).toContain('사도행전 2:1-15');
+    expect(text).toContain('사도행전 3:1');
+    expect(text).toContain('사도행전 10:3');
   });
 });
 
