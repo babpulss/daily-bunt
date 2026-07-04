@@ -62,6 +62,21 @@ describe('상번제 정시기도 근거', () => {
     expect(text).toContain('사도행전 3:1');
     expect(text).toContain('사도행전 10:3');
   });
+
+  it('영어 콘텐츠는 sixth-hour Peter vision을 제거하고 third-hour Pentecost 근거를 포함한다', () => {
+    const text = serialized('en');
+
+    expect(text).not.toContain('Peter went up to the housetop');
+    expect(text).not.toContain('same rhythm of prayer');
+    expect(text).not.toContain('Acts 10:9-16');
+    expect(text).not.toContain('/art/fetti-vision.jpg');
+    expect(text).toContain('Pentecost');
+    expect(text).toContain('Holy Spirit');
+    expect(text).toContain('third hour');
+    expect(text).toContain('Acts 2:1-15');
+    expect(text).toContain('Acts 3:1');
+    expect(text).toContain('Acts 10:3');
+  });
 });
 
 describe('public shell', () => {
