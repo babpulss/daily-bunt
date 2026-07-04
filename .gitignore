@@ -1,6 +1,7 @@
 node_modules
 .wrangler
 .dev.vars
+.worktrees
 
 # 폰트 서브셋 원본 캐시 (재생성 가능, 2MB)
 scripts/.pretendard-src.woff2
