@@ -32,17 +32,17 @@ describe('notificationDataForLang', () => {
     expect(normalizePushLang('en-US')).toBe('en');
     expect(notificationDataForLang('en')).toEqual({
       title: 'Daily Burnt Offering',
-      body: '🙏 Time for daily prayer',
+      body: 'Time for daily prayer',
       lang: 'en',
     });
     expect(notificationDataForLang('en-US')).toEqual({
       title: 'Daily Burnt Offering',
-      body: '🙏 Time for daily prayer',
+      body: 'Time for daily prayer',
       lang: 'en',
     });
     expect(notificationDataForLang(undefined)).toEqual({
       title: '상번제',
-      body: '🙏 상번제 기도 시간입니다',
+      body: '상번제 기도 시간입니다',
       lang: 'ko',
     });
   });
@@ -110,7 +110,7 @@ describe('sendBatch', () => {
 
     expect(result.sent).toBe(1);
     expect(payloads).toEqual([
-      { title: 'Daily Burnt Offering', body: '🙏 Time for daily prayer', lang: 'en' },
+      { title: 'Daily Burnt Offering', body: 'Time for daily prayer', lang: 'en' },
     ]);
   });
 
@@ -127,7 +127,7 @@ describe('sendBatch', () => {
 
     expect(result.sent).toBe(1);
     expect(payloads).toEqual([
-      { title: '상번제', body: '🙏 상번제 기도 시간입니다', lang: 'ko' },
+      { title: '상번제', body: '상번제 기도 시간입니다', lang: 'ko' },
     ]);
   });
 });

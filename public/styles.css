@@ -221,20 +221,30 @@ main {
 
 /* ---- 버튼 ---- */
 button { font: inherit; }
-#subscribe-btn, #opt-toggle-btn {
+#subscribe-btn, #opt-toggle-btn, #install-btn {
   display: block;
   width: 100%;
   padding: 0.95rem;
   margin: 1rem 0;
-  background: var(--blue);
-  color: #fff;
-  border: none;
   border-radius: 12px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
+#subscribe-btn, #opt-toggle-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+}
+#install-btn {
+  background: var(--card);
+  color: var(--blue-deep);
+  border: 1px solid var(--blue);
+}
+#install-btn[hidden] { display: none; }
+#install-btn:disabled { opacity: 0.65; cursor: wait; }
 #subscribe-btn:active, #opt-toggle-btn:active { background: var(--blue-deep); }
+#install-btn:active { background: var(--blue-soft); }
 #ios-guide {
   border-left: 3px solid var(--blue);
   padding: 1.2rem 1.3rem;
@@ -329,4 +339,5 @@ footer p { font-size: 0.85rem; color: var(--muted); margin: 0; }
 @media (hover: hover) {
   nav a:hover { background: var(--blue-soft); color: var(--blue-deep); }
   #subscribe-btn:hover, #opt-toggle-btn:hover { background: var(--blue-deep); }
+  #install-btn:hover { background: var(--blue-soft); }
 }

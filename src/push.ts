@@ -17,8 +17,8 @@ export function normalizeLang(value: unknown): SupportedLang {
 
 export function notificationDataForLang(lang: unknown) {
   return normalizeLang(lang) === 'en'
-    ? { title: 'Daily Burnt Offering', body: '🙏 Time for daily prayer', lang: 'en' as const }
-    : { title: '상번제', body: '🙏 상번제 기도 시간입니다', lang: 'ko' as const };
+    ? { title: 'Daily Burnt Offering', body: 'Time for daily prayer', lang: 'en' as const }
+    : { title: '상번제', body: '상번제 기도 시간입니다', lang: 'ko' as const };
 }
 
 export interface StoredSub {

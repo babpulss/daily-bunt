@@ -1,3 +1,4 @@
+import { setupInstallPrompt } from './install-prompt.js';
 import {
   applyLanguage,
   formatTimes,
@@ -59,6 +60,12 @@ const isStandalone =
   matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const pushSupported =
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+
+setupInstallPrompt({
+  eventTarget: window,
+  button: $('install-btn'),
+  isStandalone: () => isStandalone,
+});
 
 function renderStatus() {
   if (!statusCache) return;
