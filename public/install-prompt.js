@@ -1,4 +1,20 @@
-export function setupInstallPrompt({ eventTarget, button, isStandalone }) {
+export function isSamsungInternet(userAgent) {
+  return /SamsungBrowser\//i.test(userAgent);
+}
+
+export function createChromeIntent(url) {
+  const target = new URL(url);
+  const intentTarget = `${target.host}${target.pathname}${target.search}`;
+  const fallbackUrl = encodeURIComponent(target.href);
+  return `intent://${intentTarget}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallbackUrl};end`;
+}
+
+export function setupInstallPrompt({
+  eventTarget,
+  button,
+  isStandalone,
+  openAlternative = null,
+}) {
   let deferredPrompt = null;
 
   const reset = () => {
@@ -24,6 +40,17 @@ export function setupInstallPrompt({ eventTarget, button, isStandalone }) {
 
     deferredPrompt = null;
     button.disabled = true;
+    if (openAlternative) {
+      try {
+        openAlternative();
+      } catch {
+        // Stay on the current page when Android cannot resolve the Chrome intent.
+      } finally {
+        reset();
+      }
+      return;
+    }
+
     void (async () => {
       try {
         await promptEvent.prompt();

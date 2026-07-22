@@ -110,6 +110,8 @@ describe('i18n formatting and dictionaries', () => {
     expect(t('en', 'nav.about')).toBe('What is the Daily Burnt Offering?');
     expect(t('ko', 'home.install')).toBe('상번제 앱 설치');
     expect(t('en', 'home.install')).toBe('Install App');
+    expect(t('ko', 'home.installWithChrome')).toBe('Chrome에서 설치');
+    expect(t('en', 'home.installWithChrome')).toBe('Install with Chrome');
   });
 
   it('exposes Korean and English about content with KJV labels', () => {

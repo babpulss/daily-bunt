@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import appScript from '../public/app.js?raw';
 import html from '../public/index.html?raw';
-import { setupInstallPrompt } from '../public/install-prompt.js';
+import {
+  createChromeIntent,
+  isSamsungInternet,
+  setupInstallPrompt,
+} from '../public/install-prompt.js';
 
 class FakeButton extends EventTarget {
   hidden = true;
@@ -18,6 +22,20 @@ function createInstallEvent(prompt = vi.fn(async () => {})) {
 }
 
 describe('PWA install prompt controller', () => {
+  it('Samsung Internet user agent만 판별한다', () => {
+    expect(isSamsungInternet('Mozilla/5.0 SamsungBrowser/28.0 Chrome/130.0')).toBe(true);
+    expect(isSamsungInternet('Mozilla/5.0 Chrome/130.0 Mobile Safari/537.36')).toBe(false);
+  });
+
+  it('현재 HTTPS 주소를 Chrome intent와 fallback 주소로 변환한다', () => {
+    const intent = createChromeIntent('https://example.com/path?q=1#home');
+
+    expect(intent).toBe(
+      'intent://example.com/path?q=1#Intent;scheme=https;package=com.android.chrome;' +
+        'S.browser_fallback_url=https%3A%2F%2Fexample.com%2Fpath%3Fq%3D1%23home;end',
+    );
+  });
+
   it('설치 가능 이벤트를 받으면 기본 동작을 막고 버튼을 표시한다', () => {
     const eventTarget = new EventTarget();
     const button = new FakeButton();
@@ -80,6 +98,27 @@ describe('PWA install prompt controller', () => {
     expect(prompt).toHaveBeenCalledTimes(1);
     expect(button.disabled).toBe(false);
   });
+
+  it('대체 설치 경로에서는 Samsung 설치 프롬프트를 호출하지 않는다', () => {
+    const eventTarget = new EventTarget();
+    const button = new FakeButton();
+    const prompt = vi.fn(async () => {});
+    const openAlternative = vi.fn();
+    setupInstallPrompt({
+      eventTarget,
+      button,
+      isStandalone: () => false,
+      openAlternative,
+    });
+    eventTarget.dispatchEvent(createInstallEvent(prompt));
+
+    button.dispatchEvent(new Event('click'));
+
+    expect(openAlternative).toHaveBeenCalledTimes(1);
+    expect(prompt).not.toHaveBeenCalled();
+    expect(button.hidden).toBe(true);
+    expect(button.disabled).toBe(false);
+  });
 });
 
 describe('PWA install button integration', () => {
@@ -87,7 +126,9 @@ describe('PWA install button integration', () => {
     expect(html).toContain('id="install-btn"');
     expect(html).toContain('data-i18n="home.install"');
     expect(html).toContain('id="install-btn" hidden');
-    expect(appScript).toContain("button: $('install-btn')");
+    expect(appScript).toContain('button: installButton');
     expect(appScript).toContain('setupInstallPrompt({');
+    expect(appScript).toContain("installButton.dataset.i18n = 'home.installWithChrome'");
+    expect(appScript).toContain('createChromeIntent(window.location.href)');
   });
 });

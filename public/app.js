@@ -1,4 +1,8 @@
-import { setupInstallPrompt } from './install-prompt.js';
+import {
+  createChromeIntent,
+  isSamsungInternet,
+  setupInstallPrompt,
+} from './install-prompt.js';
 import {
   applyLanguage,
   formatTimes,
@@ -60,11 +64,17 @@ const isStandalone =
   matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const pushSupported =
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const installButton = $('install-btn');
+const useChromeInstall = isSamsungInternet(navigator.userAgent);
+if (useChromeInstall) installButton.dataset.i18n = 'home.installWithChrome';
 
 setupInstallPrompt({
   eventTarget: window,
-  button: $('install-btn'),
+  button: installButton,
   isStandalone: () => isStandalone,
+  openAlternative: useChromeInstall
+    ? () => window.location.assign(createChromeIntent(window.location.href))
+    : null,
 });
 
 function renderStatus() {
