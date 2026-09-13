@@ -155,7 +155,10 @@ async function refreshSubUI() {
   const sub = await currentSubscription();
   $('sub-label').textContent = sub ? tr('status.on') : tr('status.off');
   $('opt-sub-label').textContent = sub ? tr('status.on') : tr('status.off');
-  $('subscribe-btn').hidden = !!sub;
+  const homeBtn = $('subscribe-btn');
+  homeBtn.hidden = false;
+  homeBtn.dataset.i18n = sub ? 'status.turnOff' : 'home.subscribe';
+  homeBtn.textContent = tr(homeBtn.dataset.i18n);
   const optBtn = $('opt-toggle-btn');
   optBtn.hidden = false;
   optBtn.textContent = sub ? tr('status.turnOff') : tr('status.turnOn');
@@ -198,15 +201,18 @@ async function unsubscribe() {
       body: JSON.stringify({ endpoint: sub.endpoint }),
     });
     await sub.unsubscribe();
+    setHomeMsg('status.unsubscribed');
     setOptMsg('status.unsubscribed');
   }
   refreshSubUI();
 }
 
-$('subscribe-btn').addEventListener('click', subscribe);
-$('opt-toggle-btn').addEventListener('click', async () => {
-  (await currentSubscription()) ? unsubscribe() : subscribe();
-});
+async function toggleSubscription() {
+  return (await currentSubscription()) ? unsubscribe() : subscribe();
+}
+
+$('subscribe-btn').addEventListener('click', toggleSubscription);
+$('opt-toggle-btn').addEventListener('click', toggleSubscription);
 
 $('lang-select').addEventListener('change', async (event) => {
   activeLang = normalizeLang(event.target.value);
