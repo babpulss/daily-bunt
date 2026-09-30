@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - heading "상번제" [level=1] [ref=e4]
+      - generic [ref=e5]:
+        - generic [ref=e6]: 언어 선택
+        - combobox "언어 선택" [ref=e7]:
+          - option "한국어" [selected]
+          - option "English"
+      - navigation [ref=e8]:
+        - link "홈" [ref=e9] [cursor=pointer]:
+          - /url: "#home"
+        - link "상번제란?" [ref=e10] [cursor=pointer]:
+          - /url: "#about"
+        - link "설치 안내" [ref=e11] [cursor=pointer]:
+          - /url: "#install"
+        - link "옵션" [ref=e12] [cursor=pointer]:
+          - /url: "#options"
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - paragraph [ref=e16]: “ 한 어린 양은 아침에 드리고 한 어린 양은 저녁 때에 드릴지며 ”
+        - generic [ref=e17]: 출애굽기 29:39
+      - generic [ref=e18]:
+        - paragraph [ref=e19]:
+          - generic [ref=e20]: 기도 시간
+          - generic [ref=e21]: …
+        - paragraph [ref=e22]: …
+        - paragraph [ref=e23]:
+          - text: 알림 상태
+          - strong [ref=e24]: 확인 중…
+      - button "알림 받기" [ref=e25] [cursor=pointer]
+      - status [ref=e26]
+  - contentinfo [ref=e27]:
+    - paragraph [ref=e28]: 매일 두 번, 하나님 앞에 — 출애굽기 29:38-42
